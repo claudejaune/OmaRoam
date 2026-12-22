@@ -42,7 +42,7 @@ import { SQUARE_CORNERS, tokensFor } from "./tokens.ts";
 export default defineFacet((_host, self) => {
 	pageHold(self, ThemeHold);
 	preferenceSection(self, {
-		name: "omapi-themes",
+		name: "omaroam-themes",
 		title: messages.message("section"),
 		icon: LayersIcon,
 		component: ThemeSection,

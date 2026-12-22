@@ -1,0 +1,7 @@
+{
+	"name": "omaroam",
+	"private": true,
+	"chord": {
+		"plugins": ["./omaroam-themes", "./omaroam-pixel"]
+	}
+}

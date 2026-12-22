@@ -165,16 +165,8 @@
 	background: var(--omarchy-code, var(--semantic-color-background-fill-secondary));
 }
 
-/* The field you type into. Omarchy sinks it below the page — the deepest colour there is — and lights it under the
- * pointer, which is the opposite of the way a quiet fill usually behaves and the reason it gets its own rule. */
+/* The field you type into. Omarchy sinks it below the page — the deepest colour there is, so a box to type in reads
+ * as a hole rather than a plate. What it does under the pointer is Pi Roam's own business, and left alone. */
 :global([class*="composer-module_inputGroup"]) {
 	background: var(--omarchy-field, var(--semantic-color-background-fill-secondary));
-}
-
-:global([class*="composer-module_inputGroup"]:hover) {
-	background: var(--omarchy-field-hover, var(--semantic-color-background-fill-secondary-hover));
-}
-
-:global([class*="composer-module_inputGroup"][data-pressed]) {
-	background: var(--omarchy-field-active, var(--semantic-color-background-fill-secondary-active));
 }

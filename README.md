@@ -9,21 +9,25 @@ Two plugins:
 
 ## Quick start
 
-Pi Roam isn't publishing these yet. Until it does, install a folder:
+Both plugins live in this repository and install as one source:
 
 ```
-# TODO: publish to npm, then
-# pi plugin install omapi-themes@latest omapi-pixel@latest
+pi-roam plugin install git:github.com/claudejaune/OmaRoam
 ```
 
-OR, from a checkout, pick and choose. Eg., if you don't care about the pixel field, use this:
+The repository is private for now, so git on that machine has to be able to clone it (an SSH key or a
+token). Or paste the same URL as **Add plugin** on the Plugins page.
+
+From a checkout, point at the repository for both, or at one folder to pick and choose — if you don't
+care about the pixel field, this is enough:
 
 ```
-# TODO
-# pi plugin install ./omapi-themes
+git clone git@github.com:claudejaune/OmaRoam.git
+pi-roam plugin install ./OmaRoam
+pi-roam plugin install ./OmaRoam/omaroam-themes
 ```
 
-Then reload the page.
+Then reload the page. **Settings → OmaThemes** and **Settings → OmaPixel** are there once it has.
 
 ## Variables
 

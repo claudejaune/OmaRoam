@@ -31,7 +31,7 @@ import { mountTyper } from "./typer.ts";
 export default defineFacet((_host, self) => {
 	composerPart(self, { slot: "below", part: pixelPlugin.id("field"), component: FieldPart });
 	preferenceSection(self, {
-		name: "omapi-pixel",
+		name: "omaroam-pixel",
 		title: messages.message("section"),
 		icon: ShapesIcon,
 		component: PixelSection,

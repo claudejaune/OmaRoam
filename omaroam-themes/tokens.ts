@@ -180,11 +180,8 @@ export function tokensFor(p: Palette, scheme: Scheme): TokenMap {
 	tokens["--semantic-color-background-fill-secondary"] = bubble;
 	tokens["--omarchy-code"] = p.surface2;
 	// The field. Omarchy's input field is the deepest colour the palette has — deeper than the page, so a box to type
-	// in reads as a hole rather than a plate — and it lights up under the pointer instead of staying flat. It rests on
-	// the quiet fill and lifts to it, so the lift is the tint the field used to wear all the time.
+	// in reads as a hole rather than a plate. How it lifts under the pointer is Pi Roam's own choice, and we leave it.
 	tokens["--omarchy-field"] = p.fieldBg;
-	tokens["--omarchy-field-hover"] = bubble;
-	tokens["--omarchy-field-active"] = mix(bubble, p.text, ACTIVE_STEP);
 	for (const [suffix, value] of steps(bubble, p.text)) {
 		tokens[`--semantic-color-background-fill-secondary-${suffix}`] = value;
 	}

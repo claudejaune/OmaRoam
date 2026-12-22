@@ -32,7 +32,7 @@ const open = () =>
 		{
 			tree: { workspace: pi, kind: ids.kind("pi.things.pi"), name: "Root", things: [] },
 			builtIns: ["preferences"],
-			facets: [{ name: "omapi-themes", facet: themesWeb }],
+			facets: [{ name: "omaroam-themes", facet: themesWeb }],
 		},
 		context,
 	);
