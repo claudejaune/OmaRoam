@@ -179,6 +179,12 @@ export function tokensFor(p: Palette, scheme: Scheme): TokenMap {
 	const bubble = mix(p.bg, p.brand, 0.1215);
 	tokens["--semantic-color-background-fill-secondary"] = bubble;
 	tokens["--omarchy-code"] = p.surface2;
+	// The field. Omarchy's input field is the deepest colour the palette has — deeper than the page, so a box to type
+	// in reads as a hole rather than a plate — and it lights up under the pointer instead of staying flat. It rests on
+	// the quiet fill and lifts to it, so the lift is the tint the field used to wear all the time.
+	tokens["--omarchy-field"] = p.fieldBg;
+	tokens["--omarchy-field-hover"] = bubble;
+	tokens["--omarchy-field-active"] = mix(bubble, p.text, ACTIVE_STEP);
 	for (const [suffix, value] of steps(bubble, p.text)) {
 		tokens[`--semantic-color-background-fill-secondary-${suffix}`] = value;
 	}
