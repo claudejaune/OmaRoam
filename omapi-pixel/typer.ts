@@ -64,7 +64,13 @@ export function step(
 		return { next: { ...state, deleting: true }, wait: HOLD_MS, blinking: true };
 	}
 	if (state.deleting && state.length === shared(phrase, phrases[onward])) {
-		return { next: { index: onward, length: 0, deleting: false }, wait: TURN_MS, blinking: false };
+		// The turn starts the next phrase at the front they share, not at nothing: deleting stopped there on
+		// purpose, and starting below it would flicker away the characters the reader just watched stay.
+		return {
+			next: { index: onward, length: shared(phrase, phrases[onward]), deleting: false },
+			wait: TURN_MS,
+			blinking: false,
+		};
 	}
 	const length = state.length + (state.deleting ? -1 : 1);
 	const next = { index: state.index, length, deleting: state.deleting };

@@ -22,7 +22,7 @@ import {
 	sampleNoise,
 	thresholdAt,
 } from "../field.ts";
-import { PHRASES } from "../messages.ts";
+import { PHRASES, PREFIX } from "../messages.ts";
 import { keyDelay, shared, step, type Typing } from "../typer.ts";
 
 const NOISE = buildNoise(0x9ece6a);
@@ -197,11 +197,16 @@ describe("the rotation", () => {
 		assert.equal(shared("", "abc"), 0);
 	});
 
-	it("holds the front every pair of the tails shares", () => {
-		// The rotation deletes back to this, so it is the part of the sentence the reader never sees retyped.
-		for (let i = 0; i < PHRASES.length; i += 1) {
-			const next = PHRASES[(i + 1) % PHRASES.length];
-			assert.ok(shared(PHRASES[i], next) >= "every".length, `${PHRASES[i]} → ${next}`);
+	it("keeps the fixed front whole in every sentence the rotation can show", () => {
+		// The front is not typed and not deleted — it is the one part of the sentence the reader never sees change,
+		// so what matters is that every tail hangs off it as one sentence, seam and all.
+		for (const tail of PHRASES) {
+			const sentence = PREFIX + tail;
+			assert.ok(sentence.startsWith(PREFIX), sentence);
+			assert.ok(sentence.endsWith("?"), sentence);
+			// The seam is spelled by the tail, so the front never grows a space of its own.
+			assert.ok(!sentence.includes("  "), sentence);
+			assert.equal(sentence, `What do you want to do? Fix every${tail}`, sentence);
 		}
 	});
 
@@ -238,7 +243,10 @@ describe("the rotation", () => {
 				const floor = shared(PHRASES[before.index], PHRASES[(before.index + 1) % PHRASES.length]);
 				assert.ok(state.length >= floor, `typed on to ${state.length}, the shared front ends at ${floor}`);
 			}
-			if (state.index === 0 && !state.deleting && state.length === 0 && seen.size === PHRASES.length) return;
+			// Home is index 0 typed on from the front the last phrase and the first share — which is not nothing
+			// when the tails begin the same way.
+			const home = shared(PHRASES[PHRASES.length - 1], PHRASES[0]);
+			if (state.index === 0 && !state.deleting && state.length <= home && seen.size === PHRASES.length) return;
 		}
 		assert.fail(`the rotation never came back to the start; it saw ${[...seen].join(", ")}`);
 	});

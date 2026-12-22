@@ -21,12 +21,13 @@ export const messages = pixelPlugin.messages({
 });
 
 /**
- * What stands before the typed tail: Pi Roam's own question, kept whole, with the Omarchy verb hung on it.
+ * What stands before the typed tail: Pi Roam's own question, kept whole, with the Omarchy verb hung on it. It is
+ * never typed and never deleted, so the heading always reads as a question even mid-rotation.
  */
-export const PREFIX = "What do you want to do? Fix ";
+export const PREFIX = "What do you want to do? Fix every";
 
 /**
- * The tails the rotation types. It deletes back to the front they share — "every" — so a change here should keep that
- * front, or the deletion becomes a full retype and the effect goes.
+ * The tails the rotation types. Each carries its own join to the fixed front — a space, or nothing at all for
+ * "everything" — so the seam is spelled where it belongs and the front stays whole.
  */
-export const PHRASES = ["every paper cut?", "everything?", "every missing app?", "every incompatibility?"] as const;
+export const PHRASES = [" paper cut?", "thing?", " missing app?", " incompatibility?"] as const;
