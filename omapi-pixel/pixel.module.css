@@ -1,0 +1,89 @@
+/* The field and its caret, and the two switches that change them.
+
+   The canvas is a `z-index: -1` child of the start composer's own block, so it needs that block to hold a stacking
+   context: without one the negative cell paints against an ancestor's context and lands behind the page's own
+   background — a field nobody can see. `web.tsx` puts `.host` on the block and `.canvas` on the canvas it makes. */
+
+.host {
+	position: relative;
+	isolation: isolate;
+}
+
+.canvas {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	pointer-events: none;
+	user-select: none;
+}
+
+/* The typewriter's caret: an inline block that walks with the typed text, solid while typing and blinking only at a
+   phrase's end. The attribute is set by `typer.ts` alone, so nothing else in the block grows a caret. */
+.host [data-omap-typing]::after {
+	content: "";
+	display: inline-block;
+	inline-size: 3px;
+	block-size: 1.05em;
+	margin-inline-start: 2px;
+	vertical-align: text-bottom;
+	background: var(--semantic-color-background-fill-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.host [data-omap-typing="0"]::after {
+		animation: blink 1.06s step-end infinite;
+	}
+}
+
+@keyframes blink {
+	0%,
+	50% {
+		opacity: 1;
+	}
+	50.01%,
+	100% {
+		opacity: 0;
+	}
+}
+
+/* The settings. */
+
+.section {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-flow-large);
+	max-inline-size: 62rem;
+}
+
+.hint {
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+	max-inline-size: 62ch;
+}
+
+.row {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.line {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: var(--semantic-dimension-space-control-gap-medium);
+}
+
+.legend {
+	font: var(--semantic-typography-ui-label);
+	color: var(--semantic-color-text-primary);
+}
+
+.note {
+	font: var(--semantic-typography-ui-tertiary);
+	color: var(--semantic-color-text-secondary);
+	max-inline-size: 62ch;
+}

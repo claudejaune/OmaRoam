@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "omapi.themes",
+	"version": "0.1.0",
+	"title": "Omarchy Themes",
+	"description": "Omarchy's themes for Pi Roam: the 22 home-page palettes ported to Elanor's semantic tokens, plus any theme installed on the machine, a scheme-aware picker, and following the desktop's own theme through the Omarchy Theme Sync extension."
+}
