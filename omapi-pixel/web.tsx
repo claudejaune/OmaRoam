@@ -23,7 +23,7 @@ import { type ComposerButtonProps, composerPart } from "@earendil-works/pi-roam/
 import { useEffect, useRef, useState } from "react";
 import { FIELD, type FieldMode, HEADLINE, type HeadlineMode } from "./contract.ts";
 import { mountField } from "./field.ts";
-import { messages, PHRASES } from "./messages.ts";
+import { messages, PHRASES, PREFIX } from "./messages.ts";
 import styles from "./pixel.module.css";
 import { pixelPlugin } from "./plugin.ts";
 import { mountTyper } from "./typer.ts";
@@ -84,7 +84,7 @@ function FieldPart(_props: ComposerButtonProps) {
 		if (seat === null || headline === "off") return;
 		const heading = seat.querySelector("h2");
 		if (heading === null) return;
-		return mountTyper(heading, PHRASES, headline === "once", reducedMotion());
+		return mountTyper(heading, PHRASES, headline === "once", reducedMotion(), PREFIX);
 	}, [seat, headline]);
 
 	return <span hidden ref={anchor} />;

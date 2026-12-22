@@ -11,7 +11,7 @@ export const messages = pixelPlugin.messages({
 		field: "Pixel field:",
 		fieldHint: "Cool pixel animations on the New Session page",
 		headline: "Headline:",
-		headlineHint: '"We can fix every..." headline rotation on New Session page: loop forever or just play once.',
+		headlineHint: "Pi Roam's own question, with the tail typed in rotation: loop forever or just play once.",
 		off: "Off",
 		ambient: "Ambient",
 		interactive: "Interactive",
@@ -21,12 +21,12 @@ export const messages = pixelPlugin.messages({
 });
 
 /**
- * omarchy.org's four hero phrases. The rotation deletes back to the front they share — "We can fix every" — so a
- * change here should keep that front, or the deletion becomes a full retype and the effect goes.
+ * What stands before the typed tail: Pi Roam's own question, kept whole, with the Omarchy verb hung on it.
  */
-export const PHRASES = [
-	"We can fix every paper cut",
-	"We can fix everything",
-	"We can fix every missing app",
-	"We can fix every incompatibility",
-] as const;
+export const PREFIX = "What do you want to do? Fix ";
+
+/**
+ * The tails the rotation types. It deletes back to the front they share — "every" — so a change here should keep that
+ * front, or the deletion becomes a full retype and the effect goes.
+ */
+export const PHRASES = ["every paper cut", "everything", "every missing app", "every incompatibility"] as const;

@@ -8,6 +8,10 @@
 	 * own minimum and collapses to a single column however much room the section has. Stretch, and the grid gets the
 	 * width the picker was drawn with. */
 	align-items: stretch;
+	/* The modal insets its section by a small padding less than its heading's, so that a row's fill can reach past
+	 * its text; a section of our own has no fill to reach, so it takes that padding back and its text starts where the
+	 * heading's does. */
+	padding-inline-start: var(--semantic-dimension-space-padding-small);
 	gap: var(--semantic-dimension-space-flow-large);
 	max-inline-size: 62rem;
 }

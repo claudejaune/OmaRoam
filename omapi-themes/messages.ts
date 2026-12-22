@@ -19,7 +19,6 @@ export const messages = themesPlugin.messages({
 		square: "Square",
 		themes: "Themes",
 		themesWord: "themes",
-		installedWord: "installed",
 		unreadableWord: "unreadable",
 		automatic: "automatic",
 		active: "active",

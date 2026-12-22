@@ -80,7 +80,17 @@ export function step(
  * @param reduced - show one phrase instead of animating it.
  * @returns the disposer, putting the product's own text back.
  */
-export function mountTyper(el: HTMLElement, phrases: readonly string[], once: boolean, reduced: boolean): () => void {
+/**
+ * @param prefix - what stands before the typed tail and is never typed or deleted, so the heading keeps its own
+ * words while the tail turns. Empty is omarchy.org's shape: the whole phrase is typed.
+ */
+export function mountTyper(
+	el: HTMLElement,
+	phrases: readonly string[],
+	once: boolean,
+	reduced: boolean,
+	prefix = "",
+): () => void {
 	const block = el.parentElement;
 	const own = el.textContent ?? "";
 	const previous = block === null ? "" : block.style.minHeight;
@@ -94,7 +104,7 @@ export function mountTyper(el: HTMLElement, phrases: readonly string[], once: bo
 
 	// Nothing to rotate through, or motion asked not to be: one phrase, still.
 	if (phrases.length < 2 || reduced) {
-		el.textContent = phrase;
+		el.textContent = prefix + phrase;
 		return restore;
 	}
 
@@ -105,7 +115,7 @@ export function mountTyper(el: HTMLElement, phrases: readonly string[], once: bo
 		block.style.minHeight = "";
 		let tallest = 0;
 		for (const candidate of phrases) {
-			el.textContent = candidate;
+			el.textContent = prefix + candidate;
 			const height = block.getBoundingClientRect().height;
 			if (height > tallest) tallest = height;
 		}
@@ -119,7 +129,7 @@ export function mountTyper(el: HTMLElement, phrases: readonly string[], once: bo
 
 	const tick = () => {
 		if (stopped) return;
-		el.textContent = phrases[state.index].slice(0, state.length);
+		el.textContent = prefix + phrases[state.index].slice(0, state.length);
 
 		// The one-shot sheet: type to the end of this phrase and stop there, caret blinking.
 		if (once) {

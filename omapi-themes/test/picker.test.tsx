@@ -56,15 +56,15 @@ it("lists every ported theme as a card wearing its own colours", async () => {
 	await shown(<ThemeSection piece={[]} onPiece={() => {}} />);
 
 	const cards = await settled("the cards", () => {
-		const found = document.querySelectorAll("[data-omapi-theme]");
+		const found = document.querySelectorAll("[data-omaroam-theme]");
 		assert.ok(found.length >= PORTS.length, `only ${found.length} cards`);
 		return found;
 	});
-	const listed = [...cards].map((card) => card.getAttribute("data-omapi-theme"));
+	const listed = [...cards].map((card) => card.getAttribute("data-omaroam-theme"));
 	assert.ok(listed.includes("tokyo-night") && listed.includes("nord") && listed.includes("matte-black"));
 	// The card wears its own palette, not the page's: that is the whole point of a swatch, and it is the swatch that
 	// wears it — the card itself stays the page's so the grid reads as one surface.
-	const tokyo = document.querySelector('[data-omapi-theme="tokyo-night"]') as HTMLElement;
+	const tokyo = document.querySelector('[data-omaroam-theme="tokyo-night"]') as HTMLElement;
 	assert.equal((tokyo.firstElementChild as HTMLElement).style.background, "rgb(26, 27, 38)");
 });
 
@@ -77,10 +77,10 @@ it("choosing a card repaints the page and remembers the choice", async () => {
 		</>,
 	);
 	page.behavior.setPreference(LIGHT_PALETTE, "pi");
-	await settled("the cards", () => assert.ok(document.querySelector("[data-omapi-theme]") !== null, "no cards"));
+	await settled("the cards", () => assert.ok(document.querySelector("[data-omaroam-theme]") !== null, "no cards"));
 	assert.equal(worn("--semantic-color-background-canvas"), "");
 
-	await userEvent.click(document.querySelector('[data-omapi-theme="tokyo-night"]')!);
+	await userEvent.click(document.querySelector('[data-omaroam-theme="tokyo-night"]')!);
 
 	// The repaint is the proof: the click wrote the preference and the hold ran with it.
 	await settled("the repaint", () => assert.equal(worn("--semantic-color-background-canvas"), "#1a1b26"));

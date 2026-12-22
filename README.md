@@ -1,6 +1,6 @@
-# OmaPi: Omarchy 🤝 Pi Roam
+# OmaRoam: Omarchy 🤝 Pi Roam
 
-Use Pi Roam and hate the boring light-dark themes? In love with the Omarchy spirit and aesthetics? We got you covered!
+Use Pi Roam and hate the plain light-dark themes? In love with the Omarchy spirit and aesthetics? We got you covered!
 
 Two plugins:
 
@@ -40,8 +40,7 @@ Then reload the page.
 ## Credits
 
 - [DHH](https://x.com/dhh) (duh) and his beautiful creation **Omarchy**: the themes, the hero field and the headline rotation are all ports of [omarchy.org](https://github.com/omacom/omarchy-site)'s own front end
-- [Pi Roam](https://pi.dev): everything is a plugin, just like OmaPi
-- *We Can Fix Everything (The Ultimate Machine)* by [Kevin Koontz](https://x.com/koozeex1)
+- [Pi Roam](https://pi.dev): everything is a plugin, just like OmaRoam
 
 ## License
 

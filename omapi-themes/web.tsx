@@ -159,13 +159,11 @@ export function ThemeSection(_named: PreferenceSectionProps) {
 	const resolution = resolve(choice);
 	const activeId = resolution.entry?.id ?? "";
 	const followsDesktop = installed();
-	const custom = catalogue.entries.filter((entry) => entry.custom === true).length;
-	// The count line carries what the grid cannot say for itself: how many themes are the machine's own, how many
-	// could not be read, whether the scheme wears the automatic pair rather than any card, and whether the desktop is
-	// not being worn and why.
+	// The count line carries what the grid cannot say for itself: how many themes there are, how many could not
+	// be read, whether the scheme wears the automatic pair rather than any card, and whether the desktop is not being
+	// worn and why.
 	const count = [
 		`${catalogue.entries.length} ${t("themesWord")}`,
-		custom === 0 ? "" : `${custom} ${t("installedWord")}`,
 		catalogue.unreadable === 0 ? "" : `${catalogue.unreadable} ${t("unreadableWord")}`,
 		choice[resolution.scheme] === FOLLOW_DESKTOP ? t("automatic") : "",
 		resolution.note === "" ? "" : t(resolution.note),
@@ -257,7 +255,7 @@ export function ThemeSection(_named: PreferenceSectionProps) {
 					<button
 						aria-pressed={entry.id === activeId}
 						className={styles.card}
-						data-omapi-theme={entry.id}
+						data-omaroam-theme={entry.id}
 						data-on={entry.id === activeId ? "1" : "0"}
 						key={`${entry.id}:${entry.scheme}`}
 						type="button"

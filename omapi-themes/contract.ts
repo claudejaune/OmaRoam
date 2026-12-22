@@ -50,7 +50,7 @@ export type InstalledTheme = {
 	readonly colors: Record<string, string>;
 };
 
-/** What `/x/omapi.themes/themes` answers: the machine's themes, and how many could not be read at all. */
+/** What `/x/omaroam.themes/themes` answers: the machine's themes, and how many could not be read at all. */
 export type ThemeCatalogue = {
 	installed: InstalledTheme[];
 	unreadable: number;
@@ -82,7 +82,7 @@ export const CORNERS = themesPlugin.preference<"squircle" | "square">("corners",
 	default: "square",
 });
 
-/** `/x/omapi.themes/themes`: the themes on the Pi's machine, which a page cannot list for itself. */
+/** `/x/omaroam.themes/themes`: the themes on the Pi's machine, which a page cannot list for itself. */
 export const THEMES_PATH = themesPlugin.route("themes");
 
 /** A palette value meaning "whatever the Omarchy desktop is wearing", falling back to `AUTOMATIC` with no desktop. */

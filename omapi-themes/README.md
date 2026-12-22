@@ -1,6 +1,6 @@
 # OmaThemes
 
-Part of [OmaPi](../README.md) — see the README for what it does and how to set it up.
+Part of [OmaRoam](../README.md) — see the README for what it does and how to set it up.
 
 ## Develop
 

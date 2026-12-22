@@ -4,4 +4,4 @@
 import { plugin } from "@earendil-works/pi-roam/v1";
 
 // The maker of the plugin's names.
-export const pixelPlugin = plugin("omapi.pixel");
+export const pixelPlugin = plugin("omaroam.pixel");

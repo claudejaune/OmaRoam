@@ -197,10 +197,11 @@ describe("the rotation", () => {
 		assert.equal(shared("", "abc"), 0);
 	});
 
-	it("holds the front every pair of the hero's phrases shares", () => {
+	it("holds the front every pair of the tails shares", () => {
+		// The rotation deletes back to this, so it is the part of the sentence the reader never sees retyped.
 		for (let i = 0; i < PHRASES.length; i += 1) {
 			const next = PHRASES[(i + 1) % PHRASES.length];
-			assert.ok(shared(PHRASES[i], next) >= "We can fix every".length, `${PHRASES[i]} → ${next}`);
+			assert.ok(shared(PHRASES[i], next) >= "every".length, `${PHRASES[i]} → ${next}`);
 		}
 	});
 
