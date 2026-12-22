@@ -9,25 +9,14 @@ Two plugins:
 
 ## Quick start
 
-Both plugins live in this repository and install as one source:
-
 ```
-pi-roam plugin install git:github.com/claudejaune/OmaRoam
-```
-
-The repository is private for now, so git on that machine has to be able to clone it (an SSH key or a
-token). Or paste the same URL as **Add plugin** on the Plugins page.
-
-From a checkout, point at the repository for both, or at one folder to pick and choose — if you don't
-care about the pixel field, this is enough:
-
-```
-git clone git@github.com:claudejaune/OmaRoam.git
-pi-roam plugin install ./OmaRoam
-pi-roam plugin install ./OmaRoam/omaroam-themes
+pi-roam plugin install npm:omaroam-themes
+pi-roam plugin install npm:omaroam-pixel
 ```
 
-Then reload the page. **Settings → OmaThemes** and **Settings → OmaPixel** are there once it has.
+Refresh the page and click your username in the top-right corner. You'll see the OmaPixel and OmaThemes entries in the sidebar:
+
+![OmaPixel and OmaThemes in the settings sidebar](assets/settings-sidebar.png)
 
 ## Variables
 
