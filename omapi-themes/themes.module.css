@@ -145,3 +145,10 @@
 	font: var(--semantic-typography-ui-tertiary);
 	color: var(--semantic-color-text-secondary);
 }
+
+/* The rail. Omarchy's sidebar is a deeper fill than the page beside it; Pi Roam's is the page's own colour, and no
+ * semantic token asks for a rail, so this spends the one property the palette carries for it. The hook is the coding
+ * app's own, and where it is absent — a Pi with no coding app — nothing is painted and nothing is missed. */
+:global([data-coding-sidebar]) {
+	background: var(--omarchy-rail, var(--semantic-color-background-canvas));
+}

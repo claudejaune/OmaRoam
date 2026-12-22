@@ -2,6 +2,6 @@
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "omapi.pixel",
 	"version": "0.1.0",
-	"title": "Omarchy Pixel",
+	"title": "OmaPixel",
 	"description": "The omarchy.org hero pixel field for Pi Roam: a dithered value-noise lattice behind the start composer, lit by the cursor and stamped by a press, with the site's headline rotation."
 }

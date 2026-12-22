@@ -11,7 +11,7 @@
 // The two switches are preferences, not `localStorage`: they follow the person to every machine rather than living in
 // one browser, and the field and the typewriter are effects on them, so a change on a phone repaints this page.
 
-import { SegmentedControl, Stack, Text } from "@earendil-works/elanor-react";
+import { SegmentedControl, Stack } from "@earendil-works/elanor-react";
 import { defineFacet, Translations } from "@earendil-works/pi-roam/v1";
 import { ShapesIcon, useAction, useMessages } from "@earendil-works/pi-roam/v1/web";
 import {
@@ -99,8 +99,6 @@ function PixelSection(_named: PreferenceSectionProps) {
 
 	return (
 		<Stack className={styles.section} gap="large">
-			<Text className={styles.hint}>{t("hint")}</Text>
-
 			<div className={styles.row}>
 				<div className={styles.line}>
 					<span className={styles.legend}>{t("field")}</span>
@@ -135,7 +133,9 @@ function PixelSection(_named: PreferenceSectionProps) {
 						if (next !== undefined) void action.overlap((ctx) => setHeadline(next, ctx));
 					}}
 				>
-					{(["off", "loop", "once"] as const).map((mode) => (
+					{/* OmaSeek offers two: the headline always says something. `off` stays a value the preference
+					    accepts, so a reader who turned it off before can still turn it back on by hand. */}
+					{(["loop", "once"] as const).map((mode) => (
 						<SegmentedControl.Item key={mode} value={mode}>
 							{t(mode)}
 						</SegmentedControl.Item>

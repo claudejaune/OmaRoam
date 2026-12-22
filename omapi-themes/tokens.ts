@@ -96,10 +96,13 @@ export function tokensFor(p: Palette, scheme: Scheme): TokenMap {
 	};
 
 	const tokens: Record<string, string> = {
-		// The page and its raised layer. Pi Roam has two layers where Omarchy names four; the sidebar's deep fill has
-		// no token of its own here, so it rides on the canvas, which is what the shell paints its rail from anyway.
+		// The page and its raised layer.
 		"--semantic-color-background-canvas": p.bg,
 		"--semantic-color-background-surface": p.surface2,
+		// Omarchy's rail is a deeper fill than the page it stands beside, and Pi Roam's rail takes the page's own
+		// colour, so there is no semantic token to bend here: this one is ours, and `themes.module.css` is what
+		// spends it, on the one element that should carry it.
+		"--omarchy-rail": p.bgDeep,
 		"--semantic-color-background-skeleton": mix(p.bg, p.text, 0.1),
 		"--semantic-color-background-activity": alpha(p.text, 0.08),
 		"--semantic-color-background-scrim": alpha(BLACK, 0.5),

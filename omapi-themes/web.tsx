@@ -12,8 +12,8 @@
 // for that. Pi Roam has two stores, so there is nothing to repair: the Appearance row owns the scheme, this owns the
 // palette, and the Appearance row stays truthful with an Omarchy palette in force because nothing here touches it.
 
-import { SegmentedControl, Stack, Text } from "@earendil-works/elanor-react";
-import { type Context, defineFacet, Translations } from "@earendil-works/pi-roam/v1";
+import { SegmentedControl, Stack } from "@earendil-works/elanor-react";
+import { type Context, defineFacet, SIGN_IN_STORAGE, Translations } from "@earendil-works/pi-roam/v1";
 import { LayersIcon, pageHold, useAction, useMessages } from "@earendil-works/pi-roam/v1/web";
 import { Theme as Appearance } from "@earendil-works/pi-roam/v1/web/chrome";
 import {
@@ -28,14 +28,13 @@ import {
 	DARK_PALETTE,
 	FOLLOW_DESKTOP,
 	LIGHT_PALETTE,
-	PI_PALETTE,
 	THEMES_PATH,
 	type ThemeCatalogue,
 	type ThemeEntry,
 } from "./contract.ts";
 import { colors, installed, osScheme, reading, watch, watchOsScheme } from "./desktop.ts";
 import { messages } from "./messages.ts";
-import { PORTS } from "./palettes.ts";
+import { AUTOMATIC, PORTS } from "./palettes.ts";
 import { type Catalogue, type Choice, catalogueFor, type DesktopState, resolve } from "./resolve.ts";
 import styles from "./themes.module.css";
 import { SQUARE_CORNERS, tokensFor } from "./tokens.ts";
@@ -51,14 +50,22 @@ export default defineFacet((_host, self) => {
 	self.contribute(Translations, messages.translations);
 });
 
+/** The picker's order, wherever the entries came from: the reader looks for a name, not for a port that shipped first. */
+function sorted(entries: readonly ThemeEntry[]): ThemeEntry[] {
+	return [...entries].sort((left, right) => left.name.localeCompare(right.name));
+}
+
 /** The machine's themes, read once per page; the 22 ports need no read, so the picker is never empty. */
 function useCatalogue(): Catalogue {
-	const [state, setState] = useState<Catalogue>(() => ({ entries: [...PORTS], unreadable: 0 }));
+	const [state, setState] = useState<Catalogue>(() => ({ entries: sorted(PORTS), unreadable: 0 }));
 	useEffect(() => {
 		let live = true;
 		const load = async () => {
 			try {
-				const answer = await fetch(THEMES_PATH);
+				const token = localStorage.getItem(SIGN_IN_STORAGE);
+				const answer = await fetch(THEMES_PATH, {
+					headers: token === null ? {} : { Authorization: `Bearer ${token}` },
+				});
 				if (!answer.ok) return;
 				const body = (await answer.json()) as Partial<ThemeCatalogue>;
 				if (live) setState(catalogueFor(body.installed ?? [], body.unreadable ?? 0));
@@ -154,12 +161,13 @@ export function ThemeSection(_named: PreferenceSectionProps) {
 	const followsDesktop = installed();
 	const custom = catalogue.entries.filter((entry) => entry.custom === true).length;
 	// The count line carries what the grid cannot say for itself: how many themes are the machine's own, how many
-	// could not be read, and whether the desktop is not being worn and why.
+	// could not be read, whether the scheme wears the automatic pair rather than any card, and whether the desktop is
+	// not being worn and why.
 	const count = [
-		`${catalogue.entries.length} ${t("themes")}`,
-		custom === 0 ? "" : `${custom} ${t("custom")}`,
-		catalogue.unreadable === 0 ? "" : `${catalogue.unreadable} unreadable`,
-		activeId === "" ? t("piPalette") : "",
+		`${catalogue.entries.length} ${t("themesWord")}`,
+		custom === 0 ? "" : `${custom} ${t("installedWord")}`,
+		catalogue.unreadable === 0 ? "" : `${catalogue.unreadable} ${t("unreadableWord")}`,
+		choice[resolution.scheme] === FOLLOW_DESKTOP ? t("automatic") : "",
 		resolution.note === "" ? "" : t(resolution.note),
 	]
 		.filter((part) => part !== "")
@@ -186,21 +194,36 @@ export function ThemeSection(_named: PreferenceSectionProps) {
 	const setScheme = (next: "light" | "dark" | "system") => {
 		write(async (ctx) => {
 			await setAppearance(next, ctx);
-			// Light and Dark are the automatic pair for that scheme, pinned: a card press pins one the same way, so
-			// neither the pair nor the desktop paints over the next scheme change. Omarchy forgets both slots, which
-			// is how following starts again.
+			// Light and Dark pin that scheme's automatic palette; Omarchy forgets both slots, which is how
+			// following the desktop starts again.
 			if (next === "system") {
 				await setLight(FOLLOW_DESKTOP, ctx);
 				await setDark(FOLLOW_DESKTOP, ctx);
 				return;
 			}
-			await (next === "light" ? setLight : setDark)(PI_PALETTE, ctx);
+			await (next === "light" ? setLight : setDark)(AUTOMATIC[next], ctx);
 		});
 	};
 
 	return (
 		<Stack className={styles.section} gap="large">
-			<Text className={styles.hint}>{t("hint")}</Text>
+			<div className={styles.row}>
+				<span className={styles.legend}>{t("corners")}</span>
+				<SegmentedControl.Root<"squircle" | "square">
+					aria-label={t("corners")}
+					density="compact"
+					value={[corners]}
+					onValueChange={([next]) => {
+						if (next !== undefined) write((ctx) => setCorners(next, ctx));
+					}}
+				>
+					{(["squircle", "square"] as const).map((shape) => (
+						<SegmentedControl.Item key={shape} value={shape}>
+							{t(shape)}
+						</SegmentedControl.Item>
+					))}
+				</SegmentedControl.Root>
+			</div>
 
 			<div className={styles.row}>
 				<span className={styles.legend}>{t("scheme")}</span>
@@ -219,24 +242,6 @@ export function ThemeSection(_named: PreferenceSectionProps) {
 							value={value}
 						>
 							{value === "system" && followsDesktop ? t("omarchy") : t(value)}
-						</SegmentedControl.Item>
-					))}
-				</SegmentedControl.Root>
-			</div>
-
-			<div className={styles.row}>
-				<span className={styles.legend}>{t("corners")}</span>
-				<SegmentedControl.Root<"squircle" | "square">
-					aria-label={t("corners")}
-					density="compact"
-					value={[corners]}
-					onValueChange={([next]) => {
-						if (next !== undefined) write((ctx) => setCorners(next, ctx));
-					}}
-				>
-					{(["squircle", "square"] as const).map((shape) => (
-						<SegmentedControl.Item key={shape} value={shape}>
-							{t(shape)}
 						</SegmentedControl.Item>
 					))}
 				</SegmentedControl.Root>
