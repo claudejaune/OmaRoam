@@ -18,6 +18,12 @@ Refresh the page and click your username in the top-right corner. You'll see the
 
 ![OmaPixel and OmaThemes in the settings sidebar](assets/settings-sidebar.png)
 
+You can also install through github:
+
+```
+pi-roam plugin install git:github.com/claudejaune/OmaRoam
+```
+
 ## Variables
 
 ### Settings → OmaThemes
@@ -32,9 +38,11 @@ Refresh the page and click your username in the top-right corner. You'll see the
 
 ## Credits
 
-- [DHH](https://x.com/dhh) (duh) and his beautiful creation **Omarchy**: the themes, the hero field and the headline rotation are all ports of [omarchy.org](https://github.com/omacom/omarchy-site)'s own front end
 - [Pi Roam](https://pi.dev): Craft anything, with anyone, anywhere
+- [DHH](https://x.com/dhh) and Omarchy: the themes, the hero field and the headline rotation are all ports of [omarchy.org](https://github.com/omacom/omarchy-site)'s own front end
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). Omarchy's own license is reproduced in
+[LICENSES/MIT-omarchy-site.txt](LICENSES/MIT-omarchy-site.txt); [CREDITS.md](CREDITS.md) says which
+part came from where.
