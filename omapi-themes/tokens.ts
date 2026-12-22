@@ -173,7 +173,13 @@ export function tokensFor(p: Palette, scheme: Scheme): TokenMap {
 	// The plain (neutral) versions of the same layers.
 	tokens["--semantic-color-text-on-secondary-fill"] = p.text;
 	tokens["--semantic-color-icon-on-secondary-fill"] = p.text;
-	for (const [suffix, value] of steps(p.surface2, p.text)) {
+	// The quiet fill. Elanor paints the reader's own message bubble and every code block with this one token, and
+	// Omarchy tints it toward the brand instead of greying it — OmaSeek's own mix, measured off what it draws. Code
+	// wants the flat surface under it rather than the tint, so `--omarchy-code` is what spends that one.
+	const bubble = mix(p.bg, p.brand, 0.1215);
+	tokens["--semantic-color-background-fill-secondary"] = bubble;
+	tokens["--omarchy-code"] = p.surface2;
+	for (const [suffix, value] of steps(bubble, p.text)) {
 		tokens[`--semantic-color-background-fill-secondary-${suffix}`] = value;
 	}
 	for (const [suffix, value] of [

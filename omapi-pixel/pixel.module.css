@@ -54,6 +54,9 @@
 .section {
 	display: flex;
 	flex-direction: column;
+	/* The modal insets a section by a small padding less than its heading's, so a row's fill can reach past its
+	 * text; this section has no fill to reach, so it takes that padding back and its text starts under its heading. */
+	padding-inline-start: var(--semantic-dimension-space-padding-small);
 	gap: var(--semantic-dimension-space-flow-large);
 	max-inline-size: 62rem;
 }

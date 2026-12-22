@@ -40,7 +40,7 @@ Then reload the page.
 ## Credits
 
 - [DHH](https://x.com/dhh) (duh) and his beautiful creation **Omarchy**: the themes, the hero field and the headline rotation are all ports of [omarchy.org](https://github.com/omacom/omarchy-site)'s own front end
-- [Pi Roam](https://pi.dev): everything is a plugin, just like OmaRoam
+- [Pi Roam](https://pi.dev): Craft anything, with anyone, anywhere
 
 ## License
 

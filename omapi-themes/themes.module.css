@@ -156,3 +156,11 @@
 :global([data-coding-sidebar]) {
 	background: var(--omarchy-rail, var(--semantic-color-background-canvas));
 }
+
+/* Code. Elanor gives a code block the same quiet fill as the reader's own message bubble, and the two want different
+ * things: the bubble takes the brand tint, code takes the flat surface, deep enough to sit apart from the prose and
+ * no more coloured than the page it stands in. */
+:global([class*="code-snippet-module_root"]),
+:global([class*="code-snippet-module_actions"]) {
+	background: var(--omarchy-code, var(--semantic-color-background-fill-secondary));
+}

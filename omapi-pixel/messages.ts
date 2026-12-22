@@ -29,4 +29,4 @@ export const PREFIX = "What do you want to do? Fix ";
  * The tails the rotation types. It deletes back to the front they share — "every" — so a change here should keep that
  * front, or the deletion becomes a full retype and the effect goes.
  */
-export const PHRASES = ["every paper cut", "everything", "every missing app", "every incompatibility"] as const;
+export const PHRASES = ["every paper cut?", "everything?", "every missing app?", "every incompatibility?"] as const;
