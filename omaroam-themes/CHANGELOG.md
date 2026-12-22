@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.1] - 2026-12-22
+
+- Shorter description in the install preview.
+
 ## [1.0.0] - 2026-12-22
 
 First Pi Roam port, from OmaSeek's `omaseek-themes`.

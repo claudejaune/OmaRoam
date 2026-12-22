@@ -10,19 +10,12 @@ Two plugins:
 ## Quick start
 
 ```
-pi-roam plugin install npm:omaroam-themes
-pi-roam plugin install npm:omaroam-pixel
+pi-roam plugin install git:github.com/claudejaune/OmaRoam
 ```
 
 Refresh the page and click your username in the top-right corner. You'll see the OmaPixel and OmaThemes entries in the sidebar:
 
 ![OmaPixel and OmaThemes in the settings sidebar](assets/settings-sidebar.png)
-
-You can also install through github:
-
-```
-pi-roam plugin install git:github.com/claudejaune/OmaRoam
-```
 
 ## Variables
 
